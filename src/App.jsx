@@ -161,33 +161,6 @@ export default function App() {
   ===================================================== */
   const [projectAssetFiles, setProjectAssetFiles] = useState([]);
 
-  // ✅ 현재 프로젝트 바뀌면 해당 프로젝트의 자산 로드
-  useEffect(() => {
-    if (!currentProject?.id) {
-      setProjectAssetFiles([]);
-      return;
-    }
-    try {
-      const raw = localStorage.getItem(projectAssetKey(currentProject.id));
-      const parsed = raw ? JSON.parse(raw) : [];
-      setProjectAssetFiles(Array.isArray(parsed) ? parsed : []);
-    } catch {
-      setProjectAssetFiles([]);
-    }
-  }, [currentProject?.id]);
-
-  // ✅ 현재 프로젝트의 자산만 저장
-  useEffect(() => {
-    if (!currentProject?.id) return;
-    try {
-      localStorage.setItem(
-        projectAssetKey(currentProject.id),
-        JSON.stringify(projectAssetFiles)
-      );
-    } catch {
-      // ignore
-    }
-  }, [currentProject?.id, projectAssetFiles]);
 
   const uploadProjectAsset = useCallback((file) => {
     if (!file) return;
